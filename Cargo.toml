@@ -1,0 +1,24 @@
+[package]
+name = "friend"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A little CLI that gives you a word of encouragement."
+license = "MIT"
+repository = "https://github.com/DavidLiedle/Friend"
+homepage = "https://github.com/DavidLiedle/Friend"
+documentation = "https://github.com/DavidLiedle/Friend"
+readme = "README.md"
+keywords = ["cli", "encouragement", "affirmation", "motivation", "friend"]
+categories = ["command-line-utilities"]
+authors = ["David Liedle <david.liedle@gmail.com>"]
+include = ["src/**/*", "Cargo.toml", "LICENSE", "README.md"]
+
+[dependencies]
+rand = "0.9"
+owo-colors = { version = "4", features = ["supports-colors"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
